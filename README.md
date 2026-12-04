@@ -1,17 +1,12 @@
 # agent-output-skills
 
-Coding-agent skills for the shape of an agent's output in isolation, packaged
-as a Nix flake.
+Coding-agent skills for the shape of an agent's output in isolation, packaged as a Nix flake.
 
-Each skill here describes one kind of output an agent produces on request,
-such as a recap of the session, and the exact shape it takes: what each line
-carries, what it leaves out and in what order. They cover the output itself,
-not how the agent works to get there; skills for that live in
-coding-agent-skills.
+Each skill here describes one kind of output an agent produces on request, such as a recap of the session, and the exact shape it takes: what each line carries, what it leaves out and in what order.
+They cover the output itself, not how the agent works to get there; skills for that live in coding-agent-skills.
 
-Each skill is a self-contained directory under [`skills/`](skills/) with a
-`SKILL.md` that an agent loads on demand. Skills are built by
-[`agent-skills-nix`](https://github.com/nhooey/agent-skills-nix).
+Each skill is a self-contained directory under [`skills/`](skills/) with a `SKILL.md` that an agent loads on demand.
+Skills are built by [`agent-skills-nix`](https://github.com/nhooey/agent-skills-nix).
 
 ## Skills
 
