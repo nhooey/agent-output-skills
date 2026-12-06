@@ -1,6 +1,6 @@
 ---
 name: agent-output-session-recap
-description: Render a recap of the current conversation as a script of alternating one-line entries, 🗣 (U+1F5E3 speaking head) for the user and 🤖 (U+1F916 robot face) for the assistant. Each line is one sentence, the user's intent or the assistant's action and outcome, in chronological order, with adjacent turns of one role folded together, course corrections kept as their own lines, and tool-call mechanics, monitor events and pasted output left out. Use when the user asks to summarize, recap or read back the session ("what did we do?", "recap our conversation", "transcript of the back-and-forth"), or asks for a session summary in this dialogue shape for a pull request, ticket or stand-up note; not for a mid-session question about the state of something.
+description: Render an alternating 🗣/🤖 session recap when asked to summarize or read back the conversation.
 ---
 
 # Session recap as a 🗣 / 🤖 dialogue
@@ -18,22 +18,27 @@ Use this glyph pair and no other, unless the preferences name another: 🗣 is a
 
 ## What each line carries
 
-- **🗣 line:** the intent of the user's turn in one sentence. "Make a branch and open a pull request" is fine; quoting the user word for word is not the goal.
-- **🤖 line:** what the assistant did, leading with the action ("Opened…", "Edited…", "Ran…"), then a clause for the result if there is one ("merged before the amend landed", "all 8 checks green"). It never restates the assistant's prose.
+- **🗣 line:** the intent of the user's turn in one sentence.
+  "Make a branch and open a pull request" is fine; quoting the user word for word is not the goal.
+- **🤖 line:** what the assistant did, leading with the action ("Opened…", "Edited…", "Ran…"), then a clause for the result if there is one ("merged before the amend landed", "all 8 checks green").
+  It never restates the assistant's prose.
 
 One sentence per line, with no sub-bullets, hedges or quoted tool output.
 
 ## What to leave out
 
-- **Tool-call mechanics:** commands, file paths, branch names. A pull request or issue appears only when it is part of the story, named by its title as `writing-hygiene-refer-by-canonical-label` says, never by its number alone.
+- **Tool-call mechanics:** commands, file paths, branch names.
+  A pull request or issue appears only when it is part of the story, named by its title as `writing-hygiene` says, never by its number alone.
 - **Monitor notifications and check-run events:** fold them into the surrounding 🤖 line ("opened the pull request; checks green").
 - **The assistant's deliberation:** what it weighed before answering.
-- **Confirmations typed only to unblock a question** ("yes, go ahead"): fold them into the next 🤖 line. A confirmation that carried something new ("yes, and also rename X") keeps its 🗣 line.
+- **Confirmations typed only to unblock a question** ("yes, go ahead"): fold them into the next 🤖 line.
+  A confirmation that carried something new ("yes, and also rename X") keeps its 🗣 line.
 - **Long pasted output:** paraphrase it in a clause ("the user shared the TUI hint bar's text").
 
 ## Course corrections get their own line
 
-When the user pushes back on the assistant's approach ("don't write memories, write to the skill instead", "that's not what I meant, do X"), keep that turn as its own 🗣 line, and have the next 🤖 line acknowledge the change of direction, not only the new output. These turns make the recap work as a postmortem: the reader sees where the path forked, not only where it ended.
+When the user pushes back on the assistant's approach ("don't write memories, write to the skill instead", "that's not what I meant, do X"), keep that turn as its own 🗣 line, and have the next 🤖 line acknowledge the change of direction, not only the new output.
+These turns make the recap work as a postmortem: the reader sees where the path forked, not only where it ended.
 
 ## Order
 
@@ -46,7 +51,8 @@ When the user pushes back on the assistant's approach ("don't write memories, wr
 - The user wants a session summary in dialogue shape for a pull request description, a ticket or a stand-up note.
 - The user names the format ("with the robot and speech emoji", "as a back-and-forth").
 
-Recap only on request. A mid-session question like "what's the state of X?" gets a direct answer, not a recap.
+Recap only on request.
+A mid-session question like "what's the state of X?" gets a direct answer, not a recap.
 
 ## Example
 
@@ -84,4 +90,4 @@ The keys this skill reads, with its own defaults:
 When one of these applies and it's in your skill listing, load it without asking.
 If it isn't in your listing, tell the user which skill is missing and ask whether to install it from the same collection this skill came from; don't apply it from memory.
 
-- `writing-hygiene-refer-by-canonical-label`: name a pull request, issue or file in a recap line by its title, never by a bare number or path.
+- `writing-hygiene`: name a pull request, issue or file in a recap line by its title, never by a bare number or path.
