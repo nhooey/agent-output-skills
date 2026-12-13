@@ -5,11 +5,10 @@ Each skill is a directory under `skills/` with a `SKILL.md`, built into packages
 
 ## Build and test
 
-Run `nix develop` to enter the dev shell.
-It installs agent-skills-nixpkgs' `skill-collections` combination, with no additions, from the `skills-devshell/` sub-flake into `.agents/skills/`, and `menu` lists its commands:
+Run `nix develop` to enter the dev shell, and run `menu` to list its commands:
 
 - `check`: build every skill package and check that every file is formatted.
 - `fmt`: format `*.nix` with nixfmt and `*.md` / `*.yaml` with prettier.
 - `update-flake`: update every flake input and rewrite `flake.lock`.
-- `update-skills-devshell`: update the `skills-devshell/` sub-flake's lock, which pins the dev shell's skills.
-- `reap-skills`: remove every skill the dev shell installed.
+
+Project AI skills are declared in `.agents/skills.yaml` (`skill-collections` family); run `nix run github:nhooey/agent-skills-nix#reconcile` to sync them into `.agents/skills/`.

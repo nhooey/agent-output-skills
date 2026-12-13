@@ -36,5 +36,5 @@ Run `nix develop` to enter the dev shell, then `menu` to list its commands:
 - `check`: build every skill package and check that every file is formatted.
 - `fmt`: format `*.nix` with nixfmt and `*.md` / `*.yaml` with prettier.
 - `update-flake`: update every flake input and rewrite `flake.lock`.
-- `update-skills-devshell`: update the lock that pins the dev shell's skills.
-- `reap-skills`: remove every skill the dev shell installed.
+
+Project AI skills are declared in `.agents/skills.yaml`; run `nix run github:nhooey/agent-skills-nix#reconcile` to sync them.
