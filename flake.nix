@@ -16,28 +16,9 @@
       url = "github:nhooey/agent-skills-nix";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        treefmt-nix.follows = "treefmt-nix";
+        flake-parts.follows = "flake-parts";
+        systems.follows = "systems";
       };
-    };
-    devshell = {
-      url = "github:numtide/devshell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    document-skills = {
-      url = "github:nhooey/document-skills";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        treefmt-nix.follows = "treefmt-nix";
-        agent-skills-nix.follows = "agent-skills-nix";
-      };
-    };
-    # Declared explicitly even though `agent-skills-nix` already pulls in
-    # `treefmt-nix` transitively: this flake owns its formatter toolchain
-    # rather than borrowing a dependency's. The consumers above `follows` this
-    # input so the whole tree resolves to one version.
-    treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -75,70 +56,28 @@
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = import inputs.systems;
       imports = [
-        inputs.devshell.flakeModule
-        inputs.treefmt-nix.flakeModule
+        inputs.flake-parts.flakeModules.partitions
       ];
 
+      partitionedAttrs = {
+        checks = "dev";
+        devShells = "dev";
+        formatter = "dev";
+      };
+
+      partitions.dev = {
+        extraInputsFlake = ./dev;
+        module = {
+          imports = [ ./dev/flake-module.nix ];
+        };
+      };
+
       perSystem =
-        { system, pkgs, ... }:
+        { system, ... }:
         {
           packages = base.packages.${system};
 
           apps = base.apps.${system};
-
-          # Build every skill package in `nix flake check`, so a skill that
-          # fails to build (bad frontmatter, colliding install names) fails
-          # CI, not just evaluation.
-          checks = base.packages.${system};
-
-          # `nix fmt` runs nixfmt over `.nix`, yamlfmt over `.yaml` / `.yml`,
-          # and markdown-sentence-per-line over `.md`; the module also surfaces
-          # a `checks.${system}.treefmt` so `nix flake check` fails on any
-          # unformatted file.
-          treefmt = {
-            projectRootFile = "flake.nix";
-            programs = {
-              nixfmt.enable = true;
-              yamlfmt.enable = true;
-            };
-            settings.formatter.markdown-sentence-per-line = {
-              command = pkgs.lib.getExe inputs.document-skills.packages.${system}.markdown-sentence-per-line;
-              includes = [ "*.md" ];
-            };
-          };
-
-          devshells.default = {
-            name = "agent-output-skills";
-            motd = ''
-              {bold}{14}🚀 Entering agent-output-skills dev shell{reset}
-              Run {bold}menu{reset} to list available commands.
-            '';
-            commands = [
-              # ci
-              {
-                name = "check";
-                category = "ci";
-                help = "Run all flake checks";
-                command = "nix flake check";
-              }
-
-              # dev
-              {
-                name = "fmt";
-                category = "dev";
-                help = "Format all tracked files";
-                command = "nix fmt";
-              }
-
-              # maintenance
-              {
-                name = "update-flake";
-                category = "maintenance";
-                help = "Update flake.lock inputs";
-                command = "nix flake update";
-              }
-            ];
-          };
         };
     };
 }
